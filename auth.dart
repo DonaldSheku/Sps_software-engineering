@@ -52,7 +52,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       child: Form(
                         key: _key,
                         child: Column(mainAxisSize: MainAxisSize.min, children: [
-                          const CircleAvatar(radius: 34, backgroundColor: Color(0xFFE8EAF6), child: Icon(Icons.school, size: 38, color: Color(0xFF3F51B5))),
+                          const CircleAvatar(radius: 34, backgroundColor: Color(0xFFEAF1F7), child: Icon(Icons.school, size: 38, color: Color(0xFF173B64))),
                           const SizedBox(height: 12),
                           Text('Student Performance System', textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
                           const SizedBox(height: 4),

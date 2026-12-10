@@ -56,7 +56,7 @@ class _Profile extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             for (final i in info)
-              Card(child: ListTile(leading: Icon(i.$1, color: Colors.indigo), title: Text(i.$2, style: const TextStyle(fontSize: 12, color: Colors.black54)), subtitle: Text('${i.$3 ?? '-'}', style: const TextStyle(fontSize: 16, color: Colors.black87)))),
+              Card(child: ListTile(leading: Icon(i.$1, color: const Color(0xFF173B64)), title: Text(i.$2, style: const TextStyle(fontSize: 12, color: Color(0xFF64748B))), subtitle: Text('${i.$3 ?? '-'}', style: const TextStyle(fontSize: 16, color: Color(0xFF172B42)))),
           ]);
         },
       );

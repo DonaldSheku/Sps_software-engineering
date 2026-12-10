@@ -183,14 +183,24 @@ class ResultsTable extends StatelessWidget {
     final avg = rows.fold<double>(0, (s, r) => s + r['final']) / rows.length;
     final pass = rows.where((r) => r['final'] >= 50).length * 100 / rows.length;
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('Students: ${rows.length}   Average: ${avg.toStringAsFixed(1)}%   Pass rate: ${pass.toStringAsFixed(0)}%',
-            style: const TextStyle(fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: DataTable(
+        Wrap(spacing: 12, runSpacing: 12, children: [
+          _ReportMetric(label: 'Students', value: '${rows.length}', icon: Icons.people_outline),
+          _ReportMetric(label: 'Class average', value: '${avg.toStringAsFixed(1)}%', icon: Icons.insights_outlined),
+          _ReportMetric(label: 'Pass rate', value: '${pass.toStringAsFixed(0)}%', icon: Icons.check_circle_outline),
+        ]),
+        const SizedBox(height: 16),
+        Card(
+          margin: EdgeInsets.zero,
+          clipBehavior: Clip.antiAlias,
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: DataTable(
+            headingRowColor: const WidgetStatePropertyAll(Color(0xFFF2F6F9)),
+            headingTextStyle: const TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF334155)),
+            dataRowMinHeight: 54,
+            dataRowMaxHeight: 64,
             columns: [
               const DataColumn(label: Text('Reg No')),
               const DataColumn(label: Text('Name')),
@@ -208,11 +218,33 @@ class ResultsTable extends StatelessWidget {
                   DataCell(GradeChip(r['letter'])),
                 ])
             ],
+            ),
           ),
         ),
       ]),
     );
   }
+}
+
+class _ReportMetric extends StatelessWidget {
+  final String label, value;
+  final IconData icon;
+  const _ReportMetric({required this.label, required this.value, required this.icon});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        constraints: const BoxConstraints(minWidth: 150),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12), border: Border.all(color: const Color(0xFFE5EAF0))),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(icon, color: const Color(0xFF147D82)),
+          const SizedBox(width: 12),
+          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(value, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+            Text(label, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: const Color(0xFF64748B))),
+          ]),
+        ]),
+      );
 }
 
 // ---------- Shared UI helpers ----------
@@ -251,4 +283,4 @@ class FadeIn extends StatelessWidget {
       );
 }
 
-const brandGradient = LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF3F51B5), Color(0xFF7E57C2)]);
+const brandGradient = LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF173B64), Color(0xFF147D82)]);

@@ -61,8 +61,8 @@ class _TranscriptListState extends State<TranscriptList> {
                         return Card(
                           child: ListTile(
                             leading: CircleAvatar(
-                              backgroundColor: Colors.indigo.withValues(alpha: .12),
-                              child: Text(initials(r['first_name'], r['last_name']), style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.indigo)),
+                              backgroundColor: const Color(0xFFEAF1F7),
+                              child: Text(initials(r['first_name'], r['last_name']), style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF173B64))),
                             ),
                             title: Text('${r['first_name']} ${r['last_name']}', style: const TextStyle(fontWeight: FontWeight.w600)),
                             subtitle: Text('${r['registration_number']}  •  ${r['programme']?['programme_name'] ?? '-'}'),
@@ -153,8 +153,8 @@ class TranscriptView extends StatelessWidget {
                 FadeIn(
                   child: Row(children: [
                     _box('Cumulative GPA', gpa(res).toStringAsFixed(2), Icons.star, Colors.amber.shade700),
-                    _box('Credit hours', '$credits', Icons.timer_outlined, Colors.indigo),
-                    _box('Courses', '${res.length}', Icons.menu_book, Colors.teal),
+                    _box('Credit hours', '$credits', Icons.timer_outlined, const Color(0xFF173B64)),
+                    _box('Courses', '${res.length}', Icons.menu_book, const Color(0xFF147D82)),
                   ]),
                 ),
                 if (res.isEmpty)
@@ -167,7 +167,9 @@ class TranscriptView extends StatelessWidget {
                         child: SingleChildScrollView(
                           scrollDirection: Axis.horizontal,
                           child: DataTable(
-                            headingRowColor: WidgetStatePropertyAll(Colors.indigo.shade50),
+                            headingRowColor: const WidgetStatePropertyAll(Color(0xFFF2F6F9)),
+                            headingTextStyle: const TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF334155)),
+                            dataRowMinHeight: 54,
                             columns: const [
                               DataColumn(label: Text('Code')),
                               DataColumn(label: Text('Course')),

@@ -5,6 +5,7 @@ import 'auth.dart';
 import 'admin.dart';
 import 'lecturer.dart';
 import 'student.dart';
+import 'theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,7 +22,7 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) => MaterialApp(
         title: 'Student Performance System',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
+        theme: appTheme,
         home: const Gate(),
       );
 }
